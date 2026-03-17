@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שביל הזכרונות</title>
+  <style>
+    :root{--teal:#0F766E;--pink:#9D174D;--blue:#1E3A8A;--yellow:#A16207;--cream:#FFFDF7;--dark:#0F172A}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;font-family:Arial,sans-serif;direction:rtl;background:linear-gradient(180deg,#0F766E 0%,#1E3A8A 48%,#9D174D 100%);color:#fff}
+    .app{max-width:520px;margin:0 auto;min-height:100vh;padding:16px;display:flex;flex-direction:column;gap:16px}
+    .glass{border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);box-shadow:0 16px 40px rgba(0,0,0,.18);padding:18px}
+    .header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:rgba(255,255,255,.15);padding:8px 14px;font-size:14px;font-weight:700;margin-bottom:10px}
+    h1{margin:0;font-size:2.35rem;line-height:1.15}
+    .header-text{margin-top:10px;font-size:19px;line-height:1.8;color:rgba(255,255,255,.94)}
+    .hero{border-radius:24px;background:rgba(255,255,255,.15);padding:10px 14px;font-size:3rem;box-shadow:0 8px 18px rgba(0,0,0,.14);flex-shrink:0}
+    .main-panel{border-radius:30px;background:var(--cream);color:var(--dark);box-shadow:0 18px 36px rgba(0,0,0,.18);padding:18px}
+    .cards{display:flex;flex-direction:column;gap:10px}
+    .reality-card{border-radius:22px;background:rgba(255,255,255,.10);padding:14px;font-size:18px;line-height:1.85;color:#fff}
+    .reality-card .title{font-weight:700;font-size:20px}
+    .prompt-box,.white-box,.soft-box{border-radius:24px;padding:18px}
+    .prompt-box{background:#f8fafc;margin-bottom:16px}
+    .white-box{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.05);margin-bottom:16px}
+    .soft-box{background:#f8fafc;margin-bottom:16px}
+    .small-title{font-size:17px;font-weight:700;color:var(--pink)}
+    .station-title{font-size:2rem;font-weight:700;color:var(--blue);margin-top:6px}
+    .prompt-text{font-size:21px;line-height:1.95;color:#1f2937;margin-top:12px}
+    .pill{border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:#fff;background:var(--teal);white-space:nowrap}
+    .ideas-title,.note-label,.progress-text,.soft-title,.summary-text{font-size:18px;line-height:1.8}
+    .ideas-wrap{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .idea{border-radius:999px;padding:10px 14px;font-size:18px;font-weight:700;background:#F8FAFC;color:var(--blue);border:1px solid #E2E8F0}
+    .soft-title{font-weight:700;color:var(--teal);margin-bottom:8px}
+    .soft-text,.white-text{font-size:19px;line-height:1.95;color:#475569}
+    textarea{min-height:220px;width:100%;border-radius:22px;border:1px solid #cbd5e1;padding:18px;font-size:21px;line-height:1.9;color:#1f2937;outline:none;resize:vertical;font-family:inherit}
+    .progress-head{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:700;color:#475569;margin-bottom:10px}
+    .bar-bg{height:16px;overflow:hidden;border-radius:999px;background:#e2e8f0}
+    .bar-fill{height:100%;border-radius:999px;background:var(--yellow);transition:width .4s}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .btn{border:none;border-radius:26px;padding:18px 16px;font-size:22px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.14)}
+    .btn:active{transform:scale(.98)}
+    .summary-banner{border-radius:28px;padding:20px;color:#fff;box-shadow:0 16px 28px rgba(0,0,0,.16);background:linear-gradient(135deg,var(--teal),var(--blue))}
+    .summary-row{display:flex;align-items:center;gap:12px}
+    .summary-icon{border-radius:18px;background:rgba(255,255,255,.15);padding:12px;font-size:34px;line-height:1}
+    .summary-small{font-size:15px;color:rgba(255,255,255,.82)}
+    .summary-big{font-size:2rem;font-weight:700;margin-top:4px}
+    .section-card{margin-top:12px;border-radius:24px;background:#fff;padding:18px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+    .section-title{font-size:22px;font-weight:700;color:var(--blue);margin-bottom:8px}
+    .list{margin:0;padding-right:22px}
+    .list li{font-size:19px;line-height:1.95;color:#475569;margin-bottom:6px}
+    .footer{border-radius:28px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:18px;text-align:center;font-size:17px;line-height:1.9;color:rgba(255,255,255,.94)}
+    @media (max-width:480px){.app{padding:12px}h1{font-size:2rem}.header-text,.reality-card,.prompt-text,.soft-text,.white-text,.footer{font-size:18px}.station-title{font-size:1.7rem}.actions{grid-template-columns:1fr}.btn{font-size:20px}textarea{font-size:19px;min-height:200px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass">
+      <div class="header-top">
+        <div>
+          <div class="badge">📖 לסבים ולסבתות | חירום מתמשך</div>
+          <h1>שביל הזכרונות</h1>
+          <div class="header-text">מסע קצר שמבקש לשאוב כוחות מהעבר כדי לעבור טוב יותר את ההווה — עם כל הדאגה, הריחוק, העייפות והעומס של התקופה.</div>
+        </div>
+        <div class="hero">🌿</div>
+      </div>
+    </header>
+    <section class="glass">
+      <div class="section-title" style="color:white;margin-bottom:10px">מה קורה להרבה סבים וסבתות בתקופה הזו?</div>
+      <div class="cards" id="realityCards"></div>
+    </section>
+    <main class="main-panel" id="mainPanel"></main>
+    <footer class="footer">לפעמים העבר מכאיב, ולפעמים הוא גם משמש מקור של זהות, שורשים וכוח. אפשר לחזור לתחנה אחת בלבד, ולא חייבים לעשות את הכל בבת אחת.</footer>
+  </div>
+<script>
+const stations=[{id:1,title:"מה כבר עברתי בחיים",emoji:"🛤️",prompt:"חשבו על תקופה קשה שעברתם בה בעבר — מלחמה, עלייה, אובדן, מחלה, משבר משפחתי או תקופה של בדידות. מה עזר לכם אז להמשיך עוד יום אחד?",examples:["אמונה","אנשים טובים","עבודה קשה","הומור","סבלנות","שגרה קטנה"],strength:"עברתם כבר מצבים מורכבים. הזיכרון הזה מזכיר: יש בכם כוחות שכבר פעלו בעבר."},{id:2,title:"מי הייתי בזמנים קשים",emoji:"🪞",prompt:"כשאתם נזכרים בעצמכם בתקופה מאתגרת, אילו תכונות עזרו לכם? מה גיליתם על עצמכם?",examples:["אחריות","יכולת להחזיק משפחה","התמדה","רוגע","חום","יכולת להסתגל"],strength:"העבר לא רק מספר מה קרה — הוא מזכיר מי אתם כשקשה."},{id:3,title:"אנשים שהיו לי עוגן",emoji:"🤝",prompt:"מי היו האנשים שנתנו לכם כוח לאורך החיים? בני זוג, הורים, חברים, שכנים, מורים, קהילה? מה מהם עדיין חי בתוככם היום?",examples:["משפט מחזק","דוגמה אישית","תחושת שייכות","אמון","עזרה מעשית"],strength:"גם אם יש היום בדידות או ריחוק — הקשרים המשמעותיים מהעבר עדיין יכולים להיות מקור פנימי של כוח."},{id:4,title:"מה חשוב לי לשמור עכשיו",emoji:"🕯️",prompt:"בתוך הדאגה לילדים, לנכדים, למילואים, לבריאות ולמצב בארץ — מה אתם רוצים לשמור בתוככם? איזה ערך חשוב לכם במיוחד עכשיו?",examples:["חום","משפחה","כבוד","אמונה","תקווה","יציבות"],strength:"כשברור לי מה חשוב לי, קל יותר לבחור איך לעבור את היום הזה."},{id:5,title:"מה אני יכול/ה לעשות היום",emoji:"🌱",prompt:"מהו צעד קטן, פשוט ומעשי, שמתאים למצב הגוף והכוחות שלכם היום — ושיכול לעזור לכם להרגיש קצת יותר מחוברים, יציבים או משמעותיים?",examples:["שיחת טלפון אחת","לשתות מים","לצאת לשמש","להדליק נר","לכתוב זיכרון","לבקש עזרה"],strength:"לא צריך לעשות הרבה. לפעמים צעד קטן ומדויק מחזיר תחושת ערך ושליטה."}];
+const realityCards=[{icon:"💔",title:"בדידות וריחוק",text:"לפעמים הבית שקט מדי, הילדים והנכדים רחוקים, והלב מלא געגוע ודאגה. הבדידות עצמה שוחקת."},{icon:"🎖️",title:"דאגה לילדים ולנכדים במילואים",text:"הדאגה המתמשכת מייצרת מתח בגוף, מחשבות בלי סוף, ולעיתים תחושה שאין מה לעשות חוץ מלחכות."},{icon:"🩺",title:"מחלות וקשיים פיזיים",text:"כשהגוף עייף, כואב או מוגבל, גם ההתמודדות הנפשית נעשית כבדה יותר. צריך כבוד לקצב של הגוף."},{icon:"🌫️",title:"חוסר ודאות מתמשך",text:"לא רק האירוע עצמו קשה — גם ההימשכות שלו. אי אפשר להיות דרוכים כל הזמן בלי מחיר נפשי."}];
+let index=0, notes=Array(stations.length).fill(""), done=false;
+document.getElementById("realityCards").innerHTML=realityCards.map(card=>`<div class="reality-card"><div class="title">${card.icon} ${card.title}</div><div>${card.text}</div></div>`).join("");
+const mainPanel=document.getElementById("mainPanel");
+function updateNote(v){notes[index]=v}
+function nextStep(){if(index<stations.length-1) index++; else done=true; render()}
+function prevStep(){if(done){done=false; render(); return;} if(index>0) index--; render()}
+function resetAll(){index=0; notes=Array(stations.length).fill(""); done=false; render()}
+function backToJourney(){done=false; index=stations.length-1; render()}
+function renderJourney(){
+ const c=stations[index], progress=((index+1)/stations.length)*100;
+ mainPanel.innerHTML=`<div class="prompt-box"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div><div class="small-title">תחנה ${index+1} מתוך ${stations.length}</div><div class="station-title">${c.emoji} ${c.title}</div></div><div class="pill">צעד צעד</div></div><div class="prompt-text">${c.prompt}</div></div>
+ <div class="white-box"><div class="ideas-title" style="font-weight:700;color:#475569;margin-bottom:10px">רעיונות שאפשר לחשוב עליהם:</div><div class="ideas-wrap">${c.examples.map(item=>`<span class="idea">${item}</span>`).join("")}</div></div>
+ <div class="soft-box"><div class="soft-title">מה הזיכרון הזה מזכיר לי?</div><div class="soft-text">${c.strength}</div></div>
+ <div class="white-box"><label class="note-label" style="display:block;font-weight:700;color:#475569;margin-bottom:10px">אפשר לכתוב כאן מחשבה, שם של אדם, זיכרון או מילה אחת:</label><textarea id="noteArea" placeholder="כתבו כאן...">${notes[index]||""}</textarea></div>
+ <div class="white-box"><div class="progress-head"><span class="progress-text">התקדמות</span><span class="progress-text">${index+1} / ${stations.length}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${progress}%"></div></div></div>
+ <div class="actions"><button class="btn" style="background:var(--pink)" onclick="nextStep()">${index<stations.length-1?"לתחנה הבאה":"לסיכום"}</button><button class="btn" style="background:var(--teal)" onclick="prevStep()">חזרה</button></div>`;
+ document.getElementById("noteArea").addEventListener("input",e=>updateNote(e.target.value));
+}
+function renderSummary(){
+ mainPanel.innerHTML=`<div class="summary-banner"><div class="summary-row"><div class="summary-icon">💛</div><div><div class="summary-small">סיכום המסע</div><div class="summary-big">העבר שלכם הוא מקור כוח</div></div></div><div class="summary-text" style="margin-top:12px;color:rgba(255,255,255,.95)">גם אם התקופה קשה, גם אם יש בדידות, דאגה, כאב גופני או עייפות — החיים כבר לימדו אתכם הרבה על עמידה, אהבה, התאמה וכוח שקט.</div></div>
+ <div class="section-card"><div class="section-title">🛡️ משפט לזכור</div><div class="white-text">כבר עברתי בחיי תקופות לא פשוטות. גם עכשיו מותר לי להישען על מה שבניתי בתוכי לאורך השנים.</div></div>
+ <div class="section-card"><div class="section-title">✨ צעדים קטנים להיום</div><ul class="list"><li>לבחור אדם אחד לדבר איתו היום — אפילו לשיחה קצרה.</li><li>להחזיק חפץ, תמונה או שיר שמזכירים לכם כוח וזיכרון טוב.</li><li>לכבד את מצב הגוף: מנוחה, מים, תרופה, ישיבה נוחה, הליכה קצרה.</li><li>להזכיר לעצמכם: אני לא צריך/ה לעבור את כל התקופה עכשיו — רק את היום הזה.</li></ul></div>
+ <div class="soft-box"><div class="section-title" style="color:var(--pink)">☎️ מתי כדאי לפנות לעזרה?</div><div class="white-text">אם תחושת הבדידות, החרדה, חוסר השינה, העצב או הקושי הגופני מצטברים ומכבידים מאוד — לא צריך להישאר עם זה לבד. אפשר לפנות לבן משפחה, שכן, רופא/ת משפחה, איש מקצוע, קהילה או מוקד תמיכה.</div></div>
+ <div class="actions"><button class="btn" style="background:var(--blue)" onclick="backToJourney()">חזרה למסע</button><button class="btn" style="background:var(--teal)" onclick="resetAll()">התחלה מחדש</button></div>`;
+}
+function render(){ if(done) renderSummary(); else renderJourney(); }
+window.nextStep=nextStep; window.prevStep=prevStep; window.resetAll=resetAll; window.backToJourney=backToJourney; render();
+</script>
+</body>
+</html>
